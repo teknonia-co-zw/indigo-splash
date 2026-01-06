@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indigo Splash | Comfort Crafted for Every Home</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1', // Standard indigo
+                            800: '#3730a3', // Deep indigo for text/bg
+                            900: '#312e81', // Darkest indigo
+                            950: '#1e1b4b',
+                        },
+                        sand: '#f5f5f0',
+                        gold: '#d4af37',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fadeIn': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Parallax and Animations */
+        body {
+            overflow-x: hidden;
+        }
+
+        .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1505693416388-b0346ef414b9?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100vh; 
+            position: relative;
+        }
+
+        /* 3D Tilt Effect CSS Variables */
+        .tilt-card {
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Reveal on Scroll Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .nav-transparent {
+            background-color: transparent;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .hidden-view {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-sand">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 nav-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" onclick="showHome(event)" class="flex items-center gap-3 group">
+                        <!-- Primary Logo: Removed 'hidden', added onerror fallback -->
+                        <img src="Indigo png.png" alt="Indigo Splash Logo" class="h-14 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('nav-fallback-logo').style.display='flex'">
+                        
+                        <!-- Fallback Logo Design (Hidden by default) -->
+                        <div id="nav-fallback-logo" class="hidden items-center gap-2">
+                            <div class="bg-indigo-900 text-white p-1.5 rounded-lg group-hover:bg-indigo-700 transition-colors">
+                                <i data-lucide="droplets" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-serif text-2xl font-bold text-indigo-900 group-hover:text-indigo-700 transition-colors">Indigo Splash</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" onclick="showHome(event, 'about')" class="text-indigo-900 hover:text-indigo-500 font-medium transition-colors">Our Story</a>
+                    <a href="#mission" onclick="showHome(event, 'mission')" class="text-indigo-900 hover:text-indigo-500 font-medium transition-colors">Mission & Values</a>
+                    <a href="#products" onclick="showHome(event, 'products')" class="text-indigo-900 hover:text-indigo-500 font-medium transition-colors">Products</a>
+                    <a href="#contact" onclick="showHome(event, 'contact')" class="px-5 py-2.5 bg-indigo-900 text-white rounded-full hover:bg-indigo-800 transition-all shadow-lg hover:shadow-indigo-500/30 transform hover:-translate-y-0.5">
+                        Contact Us
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-indigo-900 hover:text-indigo-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl absolute w-full left-0 top-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" onclick="showHome(event, 'about')" class="block px-3 py-2 text-indigo-900 font-medium hover:bg-indigo-50 rounded-md">Our Story</a>
+                <a href="#mission" onclick="showHome(event, 'mission')" class="block px-3 py-2 text-indigo-900 font-medium hover:bg-indigo-50 rounded-md">Mission & Values</a>
+                <a href="#products" onclick="showHome(event, 'products')" class="block px-3 py-2 text-indigo-900 font-medium hover:bg-indigo-50 rounded-md">Products</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN HOME VIEW -->
+    <main id="home-view">
+        <!-- Hero Section (Parallax) -->
+        <header class="relative h-screen flex items-center justify-center overflow-hidden">
+            <!-- Parallax Background -->
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-indigo-900/40 mix-blend-multiply z-10"></div>
+                <div class="parallax-bg" id="hero-bg"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-20 text-center px-4 max-w-4xl mx-auto" id="hero-content">
+                <div class="animate-float">
+                    <i data-lucide="moon" class="w-12 h-12 text-white/80 mx-auto mb-6"></i>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-6 tracking-tight text-shadow leading-tight">
+                    Comfort Crafted<br/> <span class="text-indigo-100 italic">for Every Home</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-100 mb-10 max-w-2xl mx-auto font-light">
+                    Experience the perfect blend of premium craftsmanship and sustainable luxury.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#products" class="px-8 py-4 bg-white text-indigo-900 font-bold rounded-full hover:bg-indigo-50 transition-all shadow-xl hover:scale-105">
+                        Explore Collection
+                    </a>
+                    <a href="#about" class="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white/10 transition-all hover:scale-105 backdrop-blur-sm">
+                        Our Story
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+                <i data-lucide="chevron-down" class="w-8 h-8 text-white"></i>
+            </div>
+        </header>
+
+        <!-- About Us & Our Story -->
+        <section id="about" class="py-24 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <!-- Image Grid -->
+                    <div class="relative reveal order-2 md:order-1">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-indigo-100 rounded-full z-0"></div>
+                        <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-indigo-50 rounded-full z-0"></div>
+                        <div class="relative z-10 grid grid-cols-2 gap-4">
+                            <img src="https://images.unsplash.com/photo-1512918760530-772752699e9b?q=80&w=2070&auto=format&fit=crop" alt="Pillows" class="rounded-2xl shadow-xl w-full h-64 object-cover transform translate-y-8">
+                            <img src="https://images.unsplash.com/photo-1556020685-ae41abfc9365?q=80&w=1974&auto=format&fit=crop" alt="Fabric details" class="rounded-2xl shadow-xl w-full h-64 object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Text Content -->
+                    <div class="reveal order-1 md:order-2">
+                        <span class="text-indigo-500 font-bold tracking-wider uppercase text-sm">Who We Are</span>
+                        <h2 class="font-serif text-4xl md:text-5xl font-bold text-indigo-900 mt-2 mb-6">Our Story</h2>
+                        
+                        <div class="space-y-6 text-lg text-gray-600">
+                            <p>
+                                <span class="font-bold text-indigo-800">As Indigo Splash</span> our story began right at home, where we handcrafted pillows, pillowcases, and children’s pyjamas — and even sewed the curtains for our own living room. What started as a passion project to bring comfort and beauty into our own home soon caught the attention of friends, family, and neighbors.
+                            </p>
+                            <p>
+                                Encouraged by their support, we grew from a home-based craft into a thriving business, expanding into mattresses, bedding sets, and custom curtains. Today, we remain true to our roots — creating products with the same care, quality, and attention to detail that we put into our very first pieces.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision (Dark Section) -->
+        <section id="mission" class="py-24 bg-indigo-900 text-white relative">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <!-- Decorative abstract pattern -->
+                <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <circle cx="2" cy="2" r="1" fill="white"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#dots)"/>
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Mission Card -->
+                    <div class="bg-indigo-800/50 backdrop-blur-sm p-10 rounded-3xl border border-indigo-700 reveal hover:bg-indigo-800 transition-colors duration-300">
+                        <div class="w-14 h-14 bg-indigo-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/20">
+                            <i data-lucide="target" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold mb-4">Our Mission</h3>
+                        <p class="text-indigo-100 text-lg leading-relaxed">
+                            To design, manufacture, and deliver premium bedding and home décor products that combine comfort, style, and durability, while providing exceptional value and service.
+                        </p>
+                    </div>
+
+                    <!-- Vision Card -->
+                    <div class="bg-indigo-800/50 backdrop-blur-sm p-10 rounded-3xl border border-indigo-700 reveal hover:bg-indigo-800 transition-colors duration-300" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 bg-gold rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-yellow-500/20">
+                            <i data-lucide="star" class="w-8 h-8 text-indigo-900"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold mb-4">Our Vision</h3>
+                        <p class="text-indigo-100 text-lg leading-relaxed">
+                            To be the most trusted and innovative home comfort brand in the region, recognized for quality craftsmanship, sustainable practices, and inspiring designs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <h2 class="font-serif text-4xl font-bold text-indigo-900 mb-4">Core Values</h2>
+                    <div class="h-1 w-20 bg-indigo-500 mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- Value 1 -->
+                    <div class="tilt-card group bg-sand p-6 rounded-2xl text-center hover:bg-indigo-50 cursor-pointer transition-all duration-300 reveal">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-indigo-600"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-indigo-900 mb-2">Quality</h4>
+                        <p class="text-gray-600 text-sm">Built to last with premium materials.</p>
+                    </div>
+
+                    <!-- Value 2 -->
+                    <div class="tilt-card group bg-sand p-6 rounded-2xl text-center hover:bg-indigo-50 cursor-pointer transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="heart" class="w-8 h-8 text-pink-500"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-indigo-900 mb-2">Comfort</h4>
+                        <p class="text-gray-600 text-sm">Designed specifically for well-being.</p>
+                    </div>
+
+                    <!-- Value 3 -->
+                    <div class="tilt-card group bg-sand p-6 rounded-2xl text-center hover:bg-indigo-50 cursor-pointer transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="lightbulb" class="w-8 h-8 text-gold"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-indigo-900 mb-2">Innovation</h4>
+                        <p class="text-gray-600 text-sm">Modern designs & advanced materials.</p>
+                    </div>
+
+                    <!-- Value 4 -->
+                    <div class="tilt-card group bg-sand p-6 rounded-2xl text-center hover:bg-indigo-50 cursor-pointer transition-all duration-300 reveal" style="transition-delay: 300ms;">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="leaf" class="w-8 h-8 text-green-500"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-indigo-900 mb-2">Sustainability</h4>
+                        <p class="text-gray-600 text-sm">Eco-friendly & responsible production.</p>
+                    </div>
+
+                    <!-- Value 5 -->
+                    <div class="tilt-card group bg-sand p-6 rounded-2xl text-center hover:bg-indigo-50 cursor-pointer transition-all duration-300 reveal" style="transition-delay: 400ms;">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="users" class="w-8 h-8 text-indigo-400"></i>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-indigo-900 mb-2">Customer Care</h4>
+                        <p class="text-gray-600 text-sm">Dedicated service beyond the sale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Showcase -->
+        <section id="products" class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-indigo-500 font-bold tracking-wider uppercase text-sm">Our Collections</span>
+                    <h2 class="font-serif text-4xl font-bold text-indigo-900 mt-2">Products & Services</h2>
+                    <p class="text-gray-500 mt-2">Click on any card to see details or request a quote.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- Product Card 1: Bedding -->
+                    <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col h-full tilt-card reveal">
+                        <!-- Image Section -->
+                        <div class="h-64 overflow-hidden relative cursor-pointer" onclick="showCategory('bedding')">
+                            <img src="https://images.unsplash.com/photo-1522771753035-1a5b6519b652?q=80&w=2070&auto=format&fit=crop" alt="Bedding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <!-- Subtle Overlay on Hover -->
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                        </div>
+                        <!-- Content Section -->
+                        <div class="p-8 flex flex-col flex-grow relative">
+                            <h3 class="font-serif text-2xl font-bold text-indigo-900 mb-3 group-hover:text-indigo-600 transition-colors">Bedding</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-8 flex-grow">
+                                Sheets, duvet covers, comforters, and blankets crafted for the perfect night's sleep.
+                            </p>
+                            <button onclick="openQuoteModal('Premium Bedding')" class="w-full bg-indigo-50 text-indigo-900 border border-indigo-200 py-3 rounded-lg font-bold hover:bg-indigo-900 hover:text-white transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 group-hover:translate-y-0">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2: Mattresses -->
+                    <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col h-full tilt-card reveal" style="transition-delay: 100ms;">
+                        <div class="h-64 overflow-hidden relative cursor-pointer" onclick="showCategory('mattresses')">
+                            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=2070&auto=format&fit=crop" alt="Mattresses" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow relative">
+                            <h3 class="font-serif text-2xl font-bold text-indigo-900 mb-3 group-hover:text-indigo-600 transition-colors">Mattresses</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-8 flex-grow">
+                                Orthopedic, memory foam, spring, and hybrid options for ultimate support.
+                            </p>
+                            <button onclick="openQuoteModal('Luxury Mattresses')" class="w-full bg-indigo-50 text-indigo-900 border border-indigo-200 py-3 rounded-lg font-bold hover:bg-indigo-900 hover:text-white transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3: Curtains -->
+                    <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col h-full tilt-card reveal" style="transition-delay: 200ms;">
+                        <div class="h-64 overflow-hidden relative cursor-pointer" onclick="showCategory('curtains')">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop" alt="Curtains" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow relative">
+                            <h3 class="font-serif text-2xl font-bold text-indigo-900 mb-3 group-hover:text-indigo-600 transition-colors">Curtains</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-8 flex-grow">
+                                Ready-made and custom window designs to frame your windows with elegance.
+                            </p>
+                            <button onclick="openQuoteModal('Elegant Curtains')" class="w-full bg-indigo-50 text-indigo-900 border border-indigo-200 py-3 rounded-lg font-bold hover:bg-indigo-900 hover:text-white transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4: Pillows (Spans 2 columns on LG) -->
+                    <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col h-full tilt-card reveal lg:col-span-2">
+                         <!-- Image Section (Adjust height for larger card) -->
+                        <div class="h-64 md:h-72 overflow-hidden relative cursor-pointer" onclick="showCategory('pillows')">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2158&auto=format&fit=crop" alt="Pillows" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow relative">
+                            <h3 class="font-serif text-2xl font-bold text-indigo-900 mb-3 group-hover:text-indigo-600 transition-colors">Pillows</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-8 flex-grow">
+                                Memory foam, feather, and hypoallergenic options tailored for your comfort.
+                            </p>
+                            <button onclick="openQuoteModal('Supportive Pillows')" class="w-full bg-indigo-50 text-indigo-900 border border-indigo-200 py-3 rounded-lg font-bold hover:bg-indigo-900 hover:text-white transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5: Custom (No Image, Styled to Match) -->
+                    <div class="group bg-indigo-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col h-full tilt-card reveal">
+                        <!-- Custom Icon Header Area -->
+                        <div class="h-64 bg-indigo-800 flex items-center justify-center relative overflow-hidden">
+                            <!-- Decorative Circle -->
+                            <div class="absolute w-40 h-40 bg-indigo-700/50 rounded-full animate-pulse"></div>
+                            <div class="w-20 h-20 bg-white text-indigo-900 rounded-full flex items-center justify-center z-10 shadow-lg group-hover:scale-110 transition-transform duration-500">
+                                <i data-lucide="scissors" class="w-10 h-10"></i>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow relative text-white">
+                            <h3 class="font-serif text-2xl font-bold mb-3">Custom Solutions</h3>
+                            <p class="text-indigo-200 text-sm leading-relaxed mb-8 flex-grow">
+                                Tailored bedding and drapery for homes, hotels & businesses.
+                            </p>
+                            <button onclick="openQuoteModal('Custom Solutions')" class="w-full bg-white text-indigo-900 border border-white py-3 rounded-lg font-bold hover:bg-indigo-100 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Get Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- DYNAMIC CATEGORY VIEW (Hidden by default) -->
+    <div id="category-view" class="hidden-view pt-24 min-h-screen bg-gray-50 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <button onclick="showHome(event)" class="flex items-center text-indigo-600 hover:text-indigo-800 font-medium mb-8 transition-colors">
+                <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i> Back to Home
+            </button>
+
+            <!-- Dynamic Header -->
+            <div class="text-center mb-16 animate-fadeIn">
+                <h1 id="category-title" class="font-serif text-5xl font-bold text-indigo-900 mb-4">Category Title</h1>
+                <p id="category-desc" class="text-xl text-gray-600 max-w-3xl mx-auto">Description goes here.</p>
+            </div>
+
+            <!-- Dynamic Content Area (Placeholder for individual items) -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden animate-fadeIn">
+                <div class="grid md:grid-cols-2">
+                    <div class="h-64 md:h-auto relative">
+                        <img id="category-image" src="" alt="Category" class="w-full h-full object-cover absolute inset-0">
+                    </div>
+                    <div class="p-10 md:p-16 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-indigo-900 mb-6">Available Options</h3>
+                        <ul id="category-list" class="space-y-4 mb-10 text-gray-600">
+                            <!-- JS will populate this -->
+                        </ul>
+                        <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                            <h4 class="font-bold text-indigo-900 mb-2">Interested in this collection?</h4>
+                            <p class="text-sm text-gray-600 mb-4">Request a personalized quote for specific sizes, colors, or bulk orders.</p>
+                            <button onclick="openQuoteModalFromCategory()" class="w-full bg-indigo-900 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Get Quote for Collection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUOTE MODAL (Hidden by default) -->
+    <div id="quote-modal" class="fixed inset-0 z-[100] hidden-view items-center justify-center px-4 modal-overlay">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="bg-indigo-900 p-6 flex justify-between items-center text-white">
+                <div>
+                    <h3 class="text-xl font-bold font-serif">Get a Quote</h3>
+                    <p id="modal-product-name" class="text-indigo-200 text-sm">General Inquiry</p>
+                </div>
+                <button onclick="closeQuoteModal()" class="text-white/70 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="p-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">What specifically are you looking for?</label>
+                <textarea id="quote-message" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none text-sm mb-6" placeholder="E.g., King size memory foam mattress with 2 pillows..."></textarea>
+                
+                <p class="text-xs text-center text-gray-500 mb-4 uppercase tracking-wider font-bold">Contact us via</p>
+                
+                <div class="grid grid-cols-1 gap-3">
+                    <a href="#" id="btn-whatsapp" target="_blank" onclick="handleContact('whatsapp')" class="flex items-center justify-center gap-3 w-full py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg font-bold transition-colors">
+                        <svg class="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                        WhatsApp (077 926 0975)
+                    </a>
+                    
+                    <a href="tel:0779260975" id="btn-call" class="flex items-center justify-center gap-3 w-full py-3 bg-indigo-100 hover:bg-indigo-200 text-indigo-900 rounded-lg font-bold transition-colors border border-indigo-200">
+                        <i data-lucide="phone" class="w-5 h-5"></i> Call Now
+                    </a>
+
+                    <a href="#" id="btn-email" onclick="handleContact('email')" class="flex items-center justify-center gap-3 w-full py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-bold transition-colors border border-gray-200">
+                        <i data-lucide="mail" class="w-5 h-5"></i> Send Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-indigo-950 text-white pt-20 pb-10 border-t border-indigo-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                         <!-- Logo Footer Fallback: Removed hidden, added onerror -->
+                         <img src="Indigo png.png" alt="Indigo Splash" class="h-12 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('footer-fallback-logo').style.display='flex'">
+                         
+                         <div id="footer-fallback-logo" class="hidden items-center gap-2">
+                             <div class="bg-indigo-600 text-white p-1.5 rounded-lg">
+                                 <i data-lucide="droplets" class="w-5 h-5"></i>
+                             </div>
+                             <span class="font-serif text-xl font-bold">Indigo Splash</span>
+                         </div>
+                    </div>
+                    <p class="text-indigo-300 mb-6 leading-relaxed">
+                        Comfort crafted for every home.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-indigo-300 hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-indigo-300 hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-indigo-300 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" onclick="showHome(event, 'about')" class="text-indigo-300 hover:text-white transition-colors">Our Story</a></li>
+                        <li><a href="#mission" onclick="showHome(event, 'mission')" class="text-indigo-300 hover:text-white transition-colors">Mission</a></li>
+                        <li><a href="#products" onclick="showHome(event, 'products')" class="text-indigo-300 hover:text-white transition-colors">Products</a></li>
+                        <li><a href="#contact" onclick="showHome(event, 'contact')" class="text-indigo-300 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Products -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="showCategory('bedding')" class="text-indigo-300 hover:text-white transition-colors">Bedding Sets</a></li>
+                        <li><a href="#" onclick="showCategory('mattresses')" class="text-indigo-300 hover:text-white transition-colors">Mattresses</a></li>
+                        <li><a href="#" onclick="showCategory('curtains')" class="text-indigo-300 hover:text-white transition-colors">Custom Curtains</a></li>
+                        <li><a href="#" onclick="showCategory('pillows')" class="text-indigo-300 hover:text-white transition-colors">Pillows</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white">Stay Comfortable</h4>
+                    <p class="text-indigo-300 mb-4 text-sm">Subscribe to get the latest designs and offers.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Enter your email" class="px-4 py-2 bg-indigo-900/50 border border-indigo-800 rounded-lg focus:outline-none focus:border-indigo-500 text-white placeholder-indigo-400">
+                        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-500 transition-colors font-medium">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-indigo-900 pt-8 text-center text-indigo-400 text-sm">
+                <p>&copy; 2026 Indigo Splash. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Navigation Scroll Effect
+        const nav = document.getElementById('navbar');
+        const homeView = document.getElementById('home-view');
+        const categoryView = document.getElementById('category-view');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.remove('nav-transparent');
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.add('nav-transparent');
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // 2. Parallax Effect for Hero Background
+        const heroBg = document.getElementById('hero-bg');
+        const heroContent = document.getElementById('hero-content');
+        
+        window.addEventListener('scroll', () => {
+            if (homeView.style.display !== 'none') {
+                const scrollValue = window.scrollY;
+                if (scrollValue < window.innerHeight) {
+                    heroBg.style.transform = `translateY(${scrollValue * 0.5}px)`;
+                    heroContent.style.opacity = 1 - (scrollValue / 700);
+                    heroContent.style.transform = `translateY(${scrollValue * 0.2}px)`;
+                }
+            }
+        });
+
+        // 3. Reveal Animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // 4. 3D Tilt Effect
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        // 5. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        /* --- NEW FUNCTIONALITY --- */
+
+        // Data for Categories
+        const categories = {
+            'bedding': {
+                title: 'Premium Bedding',
+                desc: 'Experience the ultimate comfort with our extensive range of high-thread-count sheets, fluffy duvets, and durable blankets.',
+                image: 'https://images.unsplash.com/photo-1522771753035-1a5b6519b652?q=80&w=2070&auto=format&fit=crop',
+                items: ['Egyptian Cotton Sheet Sets', 'Down Alternative Duvets', 'Weighted Blankets', 'Silk Pillowcases', 'Children’s Themed Bedding']
+            },
+            'mattresses': {
+                title: 'Luxury Mattresses',
+                desc: 'Sleep soundly on our scientifically designed mattresses that offer the perfect balance of support and softness.',
+                image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=2070&auto=format&fit=crop',
+                items: ['Orthopedic Firm Support', 'Gel Memory Foam', 'Hybrid Pocket Spring', 'Hotel Collection Series', 'Custom Size Mattresses']
+            },
+            'curtains': {
+                title: 'Elegant Curtains',
+                desc: 'Transform your room with our ready-made and custom-designed curtains, available in various fabrics and styles.',
+                image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop',
+                items: ['Blackout Curtains', 'Sheer Voiles', 'Custom Drapery', 'Motorized Blinds', 'Decorative Tie-backs']
+            },
+            'pillows': {
+                title: 'Supportive Pillows',
+                desc: 'Find the perfect place to rest your head with our diverse collection of pillows for every type of sleeper.',
+                image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2158&auto=format&fit=crop',
+                items: ['Contour Memory Foam', 'Goose Down Feather', 'Hypoallergenic Bamboo', 'Full Body Pillows', 'Decorative Throw Pillows']
+            },
+            'custom': {
+                title: 'Custom Solutions',
+                desc: 'We work with hotels, hospitals, and interior designers to create bespoke bedding and drapery solutions.',
+                image: 'https://images.unsplash.com/photo-1556020685-ae41abfc9365?q=80&w=1974&auto=format&fit=crop',
+                items: ['Hotel Bulk Orders', 'Hospital Bedding', 'Interior Design Partnerships', 'Custom Embroidery Services']
+            }
+        };
+
+        // Quote Modal Logic
+        const quoteModal = document.getElementById('quote-modal');
+        const quoteProductName = document.getElementById('modal-product-name');
+        const quoteMessage = document.getElementById('quote-message');
+        const phoneNumber = '263779260975'; // 0779260975 in intl format
+
+        function openQuoteModal(productName) {
+            quoteProductName.textContent = productName;
+            quoteMessage.value = ''; // Reset message
+            quoteModal.classList.remove('hidden-view');
+            quoteModal.classList.add('flex');
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuoteModal() {
+            quoteModal.classList.add('hidden-view');
+            quoteModal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal if clicking outside
+        quoteModal.addEventListener('click', (e) => {
+            if (e.target === quoteModal) closeQuoteModal();
+        });
+
+        // Contact Button Logic
+        function handleContact(type) {
+            const product = quoteProductName.textContent;
+            const details = quoteMessage.value;
+            const text = encodeURIComponent(`Hi Indigo Splash, I am interested in a quote for *${product}*.\n\nDetails: ${details}`);
+            
+            if (type === 'whatsapp') {
+                const url = `https://wa.me/${phoneNumber}?text=${text}`;
+                window.open(url, '_blank');
+            } else if (type === 'email') {
+                const subject = encodeURIComponent(`Quote Request: ${product}`);
+                const body = encodeURIComponent(`Hi,\n\nI would like to request a quote for ${product}.\n\nDetails:\n${details}\n\nPlease contact me back.`);
+                window.location.href = `mailto:?subject=${subject}&body=${body}`;
+            }
+        }
+
+        // SPA Navigation Logic
+        function showCategory(categoryKey) {
+            const data = categories[categoryKey];
+            if (!data) return;
+
+            // Update content
+            document.getElementById('category-title').textContent = data.title;
+            document.getElementById('category-desc').textContent = data.desc;
+            document.getElementById('category-image').src = data.image;
+            
+            const list = document.getElementById('category-list');
+            list.innerHTML = '';
+            data.items.forEach(item => {
+                const li = document.createElement('li');
+                li.className = "flex items-center";
+                li.innerHTML = `<i data-lucide="check-circle" class="w-5 h-5 text-indigo-500 mr-3"></i> ${item}`;
+                list.appendChild(li);
+            });
+            lucide.createIcons();
+
+            // Switch Views
+            homeView.classList.add('hidden-view');
+            categoryView.classList.remove('hidden-view');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome(e, sectionId = null) {
+            if(e) e.preventDefault();
+            
+            categoryView.classList.add('hidden-view');
+            homeView.classList.remove('hidden-view');
+            
+            if (sectionId) {
+                // Wait for view to swap then scroll
+                setTimeout(() => {
+                    const section = document.getElementById(sectionId);
+                    if (section) section.scrollIntoView({ behavior: 'smooth' });
+                }, 50);
+            } else {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function openQuoteModalFromCategory() {
+            const title = document.getElementById('category-title').textContent;
+            openQuoteModal(title + ' Collection');
+        }
+
+    </script>
+</body>
+</html>
